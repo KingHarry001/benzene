@@ -1,7 +1,6 @@
 import { Fragment, useContext, useEffect, useRef, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { fetchEntries, fetchFacets, fetchCounts } from '../lib/data.js'
-import { fetchHighlights } from '../lib/highlights.js'
 import { getCategory } from '../lib/categories.js'
 import Lightbox from '../components/Lightbox.jsx'
 import EntryCard from '../components/EntryCard.jsx'
@@ -33,14 +32,13 @@ function Category({ slug, initialYear }) {
   const [open, setOpen] = useState(null)
   const [facets, setFacets] = useState({ years: [], schools: [] })
   const [total, setTotal] = useState(null)
-  const [hlCount, setHlCount] = useState(0)
   const req = useRef(0)
   const site = useContext(SiteCtx)
   const loadRef = useRef(null)
   const rowsLen = useRef(0)
   rowsLen.current = rows.length
 
-  useEffect(() => { fetchFacets(slug).then(setFacets); fetchCounts().then((c) => setTotal(c[slug] || 0)); fetchHighlights(slug).then((h) => setHlCount(h.length)) }, [slug])
+  useEffect(() => { fetchFacets(slug).then(setFacets); fetchCounts().then((c) => setTotal(c[slug] || 0)) }, [slug])
 
   async function load(from, limit = PAGE) {
     const id = ++req.current
@@ -65,9 +63,7 @@ function Category({ slug, initialYear }) {
 
   // sidebar sections: score lists are cut into runs of 30 (loaded on demand), photo lists by year, then Highlights
   const count = !q && !year && !school && total != null ? total : rows.length
-  // no entries at all (only highlights): drop the filters + empty message so the highlights sit right under the header
-  const hlOnly = rows.length === 0 && !q && !year && !school && total === 0 && hlCount > 0
-  const secItems = hlOnly ? [] : isScore
+  const secItems = isScore
     ? Array.from({ length: Math.ceil(count / CHUNK) }, (_, k) => ({
         id: `b${k + 1}`, label: `${k * CHUNK + 1} – ${Math.min((k + 1) * CHUNK, count)}`, always: true,
         ensure: async () => { const need = (k + 1) * CHUNK, have = rowsLen.current; if (have < need) await loadRef.current(have, need - have) },
@@ -89,7 +85,7 @@ function Category({ slug, initialYear }) {
       <div className="after-hero">
         <SectionNav items={secItems} footer={site.contact?.enrol && <a className="sn-cta" href={site.contact.enrol} target="_blank" rel="noopener">Join {site.name}</a>} />
         <div className="after-main pad">
-      {!hlOnly && <div className="zone">
+      <div className="zone">
 
       <div className="filters">
         {isScore && <input type="search" placeholder="Search by name" value={q} onChange={(e) => setQ(e.target.value)} />}
@@ -127,7 +123,7 @@ function Category({ slug, initialYear }) {
 
       {more && <button className="btn" disabled={loading} onClick={() => load(rows.length)}>{loading ? 'Loading…' : 'Show more'}</button>}
       {open != null && <Lightbox items={rows} index={open} onClose={() => setOpen(null)} onNav={nav} />}
-      </div>}
+      </div>
       <Highlights slug={slug} title={cat.title} />
         </div>
       </div>

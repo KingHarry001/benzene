@@ -115,12 +115,3 @@
 /* ---- no visible scrollbars anywhere (scrolling itself still works) ---- */
 html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important}
 *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
-
-/* highlight-only records on the home shelves */
-.rail .hl-pic{flex:0 0 auto;scroll-snap-align:start}
-.rail .hl-pic img{height:clamp(190px,26vw,260px);width:auto;border-radius:14px;display:block;box-shadow:0 10px 24px -14px rgb(0 0 0 / .6);transition:transform .3s}
-.rail .hl-pic:hover img{transform:translateY(-4px)}
-/* tumble wall on phones: taller box so the heap fills the screen */
-@media(max-width:700px){.tw-box{height:clamp(340px,95vw,420px);border-radius:18px}}
-/* phones: the year cards stack, so the stage must grow with them (otherwise the wall below overlaps the card) */
-@media(max-width:760px){.yr-home .yrstage{height:auto}.yr-home{padding-bottom:clamp(28px,8vw,48px)}}

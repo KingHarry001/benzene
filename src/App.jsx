@@ -11,8 +11,8 @@ import { supabase } from './lib/supabase.js'
 import { fetchCounts } from './lib/data.js'
 import { hideSplash } from './lib/splash.js'
 import { SiteCtx, DEFAULTS, loadSite, applyTheme } from './lib/site.js'
-import harrison from './assets/harrison.jpg'
 import './menu.css'
+import Matric from './components/Matric.jsx'
 
 // moving band of the five records, shown under the header on the home page
 function RecordsRibbon() {
@@ -52,6 +52,9 @@ export default function App() {
   }, [open])
   return (
     <SiteCtx.Provider value={site}>
+  {!loc.pathname.startsWith('/admin') && loc.pathname !== '/' && (
+    <Matric variant="bar" />
+  )}
       <header className="bar">
         <Link to="/" className="brand" aria-label={`${site.name} Hall of Fame`}>
           {site.logo ? <img src={site.logo} alt="" className="logo" /> : <b className="brand-name">{site.name}</b>}
@@ -116,10 +119,6 @@ export default function App() {
           {site.contact?.twitter && <a href={site.contact.twitter} target="_blank" rel="noopener">X (Twitter)</a>}
           {supabase && <Link to="/admin">Admin</Link>}
         </div>
-        <a className="foot-dev" href="https://www.harrisonking.com.ng" target="_blank" rel="noopener">
-          <img src={harrison} alt="" width="44" height="44" />
-          <span>Developed by <b>Harrison King</b></span>
-        </a>
       </footer>
     </SiteCtx.Provider>
   )

@@ -415,7 +415,3 @@ html:not(.no-splash):not(.motion-go) .hero-in>*,html:not(.no-splash):not(.motion
 
 .score.sm{font-size:1.05rem;line-height:1.25;font-family:var(--sans,inherit);font-weight:600}
 .meta .score.sm{display:block;margin-bottom:2px}
-
-.foot .foot-dev{flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;padding-top:18px;border-top:1px solid var(--line);text-decoration:none;font-size:.82rem}
-.foot-dev img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 2px var(--accent),0 6px 14px -6px rgb(0 0 0 / .5)}
-.foot-dev b{font-weight:600;text-decoration:underline;text-underline-offset:3px}

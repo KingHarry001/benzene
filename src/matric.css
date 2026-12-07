@@ -1,0 +1,22 @@
+/* ---- matriculation countdown ---- */
+.mbar{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px var(--gut);background:var(--accent);color:var(--on-accent,#fff);font-size:.88rem;line-height:1.2;text-align:center}
+.mb-t{font-weight:600}
+.mb-short{display:none}
+.mb-clock{display:inline-flex;gap:6px}
+.mb-clock span{display:inline-flex;align-items:baseline;gap:2px;padding:3px 8px;border-radius:8px;background:rgb(0 0 0 / .22);font-variant-numeric:tabular-nums}
+.mb-clock b{font-size:.95rem}
+.mb-clock small{font-size:.66rem;text-transform:uppercase;opacity:.85}
+@media(max-width:559px){.mbar{gap:8px;font-size:.82rem}.mb-long{display:none}.mb-short{display:inline}}
+
+.mhero{display:grid;justify-items:center;gap:12px;margin:clamp(26px,4vw,40px) auto 0}
+.mh-k{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#ffffffc7}
+.mh-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:mh-pulse 1.8s infinite}
+.mh-clock{display:flex;gap:clamp(8px,1.6vw,14px)}
+.mh-t{display:grid;justify-items:center;min-width:clamp(62px,9vw,88px);padding:12px 8px 10px;border:1px solid #ffffff2e;border-radius:16px;background:#ffffff14;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mh-t:first-child{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 55%,transparent),#ffffff14);border-color:color-mix(in srgb,var(--accent) 70%,#fff 10%)}
+.mh-t b{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1;font-variant-numeric:tabular-nums;animation:mh-tick .4s cubic-bezier(.2,.8,.2,1)}
+.mh-t small{margin-top:6px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#ffffffa8}
+.mh-today{margin:0;color:#ffffffd9;font-size:1.05rem}
+@keyframes mh-tick{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes mh-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 70%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+@media(prefers-reduced-motion:reduce){.mh-t b,.mh-dot{animation:none}}

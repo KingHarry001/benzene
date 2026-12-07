@@ -15,7 +15,7 @@ export default function TumbleWall({ total }) {
   const [open, setOpen] = useState(null)
   openRef.current = open
   const small = () => window.innerWidth < 700
-  const pick = () => shuffle(pool.current).slice(0, small() ? 34 : 40).map((e) => ({ e, r: (small() ? 22 : 27) + Math.random() * (small() ? 14 : 20) }))
+  const pick = () => shuffle(pool.current).slice(0, small() ? 24 : 40).map((e) => ({ e, r: (small() ? 20 : 27) + Math.random() * (small() ? 12 : 20) }))
 
   useEffect(() => {
     (async () => {

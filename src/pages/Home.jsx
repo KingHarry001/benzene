@@ -8,6 +8,7 @@ import EntryCard from '../components/EntryCard.jsx'
 import TumbleWall from '../components/TumbleWall.jsx'
 import HeroDrift from '../components/HeroDrift.jsx'
 import YearsStage from '../components/YearsStage.jsx'
+import Matric from '../components/Matric.jsx'
 import SectionNav from '../components/SectionNav.jsx'
 import { fetchAllHighlights } from '../lib/highlights.js'
 import '../sections.css'
@@ -25,8 +26,7 @@ export default function Home() {
   const [counts, setCounts] = useState({})
   const [ready, setReady] = useState(false)
   const [hls, setHls] = useState([])
-  const [allHl, setAllHl] = useState([])
-  useEffect(() => { fetchAllHighlights().then((a) => { setAllHl(a); setHls([...a].sort(() => Math.random() - 0.5).slice(0, 14)) }) }, [])
+  useEffect(() => { fetchAllHighlights().then((a) => setHls([...a].sort(() => Math.random() - 0.5).slice(0, 14))) }, [])
   const site = useContext(SiteCtx)
   const go = useNavigate()
   useTitle()
@@ -50,6 +50,7 @@ export default function Home() {
             {site.contact?.enrol && <a className="btn cta" href={site.contact.enrol} target="_blank" rel="noopener">Join {site.name}</a>}
             <Link className="btn ghost-w" to="/years">Browse by year</Link>
           </div>
+          <Matric variant="hero" />
         </div>
       </section>
 
@@ -81,10 +82,7 @@ export default function Home() {
               {(rows[c.slug] || []).map((e, i) => (
                 <EntryCard key={e.id} e={e} isScore rank={c.optionalScore || c.fixedScore ? 0 : i + 1} record={i === 0 && !c.optionalScore && !c.fixedScore} onClick={() => go(`/e/${encodeURIComponent(e.id)}`)} />
               ))}
-              {ready && !(rows[c.slug] || []).length && allHl.some((h) => h.cat === c.slug) && allHl.filter((h) => h.cat === c.slug).map((h) => (
-                <Link key={h.id} className="hl-pic" to={`/c/${c.slug}`}><img src={h.thumb_url} alt="" loading="lazy" /></Link>
-              ))}
-              {ready && !(rows[c.slug] || []).length && !allHl.some((h) => h.cat === c.slug) && (
+              {ready && !(rows[c.slug] || []).length && (
                 <div className="rail-empty">
                   <strong>This record is waiting for its first name.</strong>
                   <span>{c.blurb}</span>
@@ -100,7 +98,7 @@ export default function Home() {
         <section id="highlights" data-sec className="pad hl-home">
           <div className="ysec-h"><h2>Highlights</h2></div>
           <div className="rail">
-            {[...hls].sort((a, b) => !counts[a.cat] - !counts[b.cat]).map((h) => <Link key={h.id} to={`/c/${h.cat}`}><img src={h.thumb_url} alt="" loading="lazy" /></Link>)}
+            {hls.map((h) => <Link key={h.id} to={`/c/${h.cat}`}><img src={h.thumb_url} alt="" loading="lazy" /></Link>)}
           </div>
         </section>
       )}
