@@ -1,0 +1,72 @@
+/* ============ Benzene loader ============
+   A benzene ring that draws itself, then flips its double bonds back and forth
+   (the "resonance" of benzene) while the site gets ready.
+   Linked from index.html so it is styled before the first paint. */
+
+.bz-ring{--c1:#fff;--c2:var(--accent,#2ec4b6);display:block;width:100%;height:auto;overflow:visible}
+.bz-ring.dark{--c1:var(--navy,#0b2b3a)}
+.bz-hex{stroke:var(--c1);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;
+  animation:bz-draw 1.15s cubic-bezier(.65,0,.35,1) .15s forwards}
+.bz-bonds path{stroke:var(--c2);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;
+  animation:bz-bond 3.2s ease-in-out calc(var(--bd) + var(--k) * .1s) infinite both}
+.bz-bonds.a{--bd:1.1s}
+.bz-bonds.b{--bd:2.7s}
+.bz-atom{fill:var(--c2);transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(0);
+  animation:bz-pop .55s cubic-bezier(.3,1.7,.5,1) calc(.25s + var(--i) * .13s) forwards}
+.bz-spark{fill:#fff;opacity:0}
+@supports (offset-path:path('M0 0')){
+  .bz-spark{offset-path:path('M60 16 L98.11 38 L98.11 82 L60 104 L21.89 82 L21.89 38 Z');offset-rotate:0deg;
+    filter:drop-shadow(0 0 3px var(--c2)) drop-shadow(0 0 7px var(--c2));animation:bz-orbit 2.6s linear 1.3s infinite}
+}
+.bz-ring.dark .bz-spark{fill:var(--c2)}
+
+@keyframes bz-draw{to{stroke-dashoffset:0}}
+@keyframes bz-bond{
+  0%{stroke-dashoffset:1;opacity:0}
+  2%{opacity:1}
+  18%{stroke-dashoffset:0;opacity:1}
+  46%{stroke-dashoffset:0;opacity:1}
+  58%{stroke-dashoffset:0;opacity:0}
+  100%{stroke-dashoffset:1;opacity:0}
+}
+@keyframes bz-pop{to{opacity:1;transform:scale(1)}}
+@keyframes bz-orbit{from{offset-distance:0%;opacity:1}to{offset-distance:100%;opacity:1}}
+
+/* ---------- full-screen splash (first visit of a session) ---------- */
+#splash{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:0;
+  background:radial-gradient(120% 90% at 50% 40%,#10425a 0%,var(--navy,#0b2b3a) 55%,#06151d 100%);color:#fff;
+  padding:24px;transition:opacity .7s ease,visibility 0s linear .7s}
+#splash::before{content:"";position:absolute;width:min(70vw,520px);aspect-ratio:1;left:50%;top:42%;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent,#2ec4b6) 28%,transparent),transparent);
+  animation:bz-breathe 3.2s ease-in-out infinite}
+#splash .bz-ring{position:relative;width:clamp(150px,34vmin,230px);transition:transform .8s cubic-bezier(.5,0,.2,1)}
+.bz-word{position:relative;margin-top:clamp(18px,4vmin,30px);text-align:center;display:grid;gap:6px;
+  opacity:0;transform:translateY(10px);animation:bz-up .8s ease 1s forwards}
+.bz-word b{font:400 clamp(1.7rem,6.5vw,2.5rem)/1 'Young Serif',Georgia,serif;letter-spacing:.34em;margin-right:-.34em}
+.bz-word span{font:600 clamp(.68rem,2.4vw,.82rem)/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:.62em;margin-right:-.62em;color:var(--accent,#2ec4b6)}
+.bz-tag{position:relative;margin:16px 0 0;font:italic 400 1rem/1.3 'Young Serif',Georgia,serif;color:#ffffffb3;
+  opacity:0;animation:bz-up .8s ease 1.4s forwards}
+.bz-bar{position:relative;margin-top:clamp(26px,6vmin,44px);width:140px;height:2px;border-radius:2px;background:#ffffff1f;overflow:hidden;
+  opacity:0;animation:bz-up .6s ease 1.5s forwards}
+.bz-bar i{position:absolute;inset:0 auto 0 0;width:40%;border-radius:2px;background:linear-gradient(90deg,transparent,var(--accent,#2ec4b6),transparent);
+  animation:bz-slide 1.4s ease-in-out infinite}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#splash.hide .bz-ring{transform:scale(1.18)}
+html.no-splash #splash{display:none}
+@keyframes bz-up{to{opacity:1;transform:none}}
+@keyframes bz-slide{from{translate:-100%}to{translate:250%}}
+@keyframes bz-breathe{0%,100%{opacity:.55;scale:.92}50%{opacity:1;scale:1.06}}
+
+/* ---------- in-page loader (used while a page fetches its data) ---------- */
+.bz-load{display:grid;justify-items:center;gap:12px;padding:clamp(48px,12vw,96px) 0;color:var(--ink2);font-size:.92rem}
+.bz-load .bz-ring{width:76px}
+.bz-load p{margin:0;letter-spacing:.04em}
+
+/* ---------- reduced motion: show the finished ring, no movement ---------- */
+@media (prefers-reduced-motion:reduce){
+  .bz-hex{stroke-dashoffset:0}
+  .bz-bonds.a path{opacity:1;stroke-dashoffset:0}
+  .bz-atom{opacity:1;transform:none}
+  .bz-word,.bz-tag,.bz-bar{opacity:1;transform:none}
+  #splash{transition:none}
+}

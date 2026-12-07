@@ -1,0 +1,25 @@
+{
+  "name": "benzene-tutorials-hall-of-fame",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/prepare-images.mjs && vite build && node scripts/seo.mjs",
+    "preview": "vite preview",
+    "prepare-images": "node scripts/prepare-images.mjs",
+    "start": "node scripts/dev.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "browser-image-compression": "^2.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "sharp": "^0.35.6",
+    "vite": "^5.4.0"
+  }
+}

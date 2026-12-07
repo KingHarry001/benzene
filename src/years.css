@@ -1,0 +1,50 @@
+/* Browse by year: big full-height year panels, side by side on desktop, stacked on mobile */
+.yrpage{padding-bottom:clamp(28px,5vw,64px)}
+.yrhead{display:flex;align-items:end;justify-content:space-between;gap:20px}
+.ypager{display:flex;gap:10px}
+.ypager button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:1.4rem;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}
+.ypager button:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
+
+.yrstage{display:flex;gap:clamp(16px,2.4vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);
+  padding:12px var(--gut) 28px;height:clamp(520px,calc(100vh - 250px),820px);scrollbar-width:thin}
+.yend{flex:0 0 1px}
+
+.ycard{position:relative;flex:0 0 min(88vw,680px);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(24px,3vw,44px);border-radius:28px;overflow:hidden;color:#fff;isolation:isolate;
+  background:
+    radial-gradient(120% 80% at 90% 0%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 60%),
+    radial-gradient(90% 70% at 0% 100%,color-mix(in srgb,var(--accent-l) 28%,transparent),transparent 65%),
+    linear-gradient(160deg,var(--navy2),var(--navy));
+  box-shadow:0 24px 60px -24px rgb(0 0 0 / .55);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.ycard::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background:repeating-linear-gradient(115deg,transparent 0 22px,rgb(255 255 255 / .045) 22px 23px)}
+.ycard:hover,.ycard:focus-visible{transform:translateY(-8px);box-shadow:0 36px 80px -28px rgb(0 0 0 / .65)}
+
+.ytag{font-size:.95rem;letter-spacing:.28em;text-transform:uppercase;color:#ffffffb3}
+.ynum{font-family:var(--serif);font-size:clamp(6rem,17vw,15rem);line-height:.9;letter-spacing:-.02em;margin-top:6px;
+  color:transparent;-webkit-text-stroke:2px #ffffffd9;transition:color .4s,-webkit-text-stroke-color .4s}
+.ycard:hover .ynum{color:#fff;-webkit-text-stroke-color:transparent}
+.ycount{margin-top:14px;font-size:1.15rem;color:#ffffffe0}
+.ycount b{font-family:var(--serif);font-weight:400;font-size:2.2rem;color:var(--accent-l);margin-right:4px}
+
+.yfaces{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(70px,9vw,96px);display:flex;pointer-events:none}
+.yfaces img{width:clamp(88px,13vw,150px);aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:3px solid #fff;margin-left:-34px;
+  box-shadow:0 14px 30px -10px rgb(0 0 0 / .6);transform:rotate(calc((var(--k) - 1.5) * 5deg)) translateY(calc(var(--k) * -6px));
+  transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ycard:hover .yfaces img{transform:rotate(calc((var(--k) - 1.5) * 9deg)) translate(calc(var(--k) * 8px),calc(var(--k) * -16px))}
+
+.ygo{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;background:var(--accent);
+  color:var(--on-accent,#fff);font-weight:600;font-size:1.05rem;transition:gap .25s,background-color .2s}
+.ygo i{font-style:normal;transition:transform .25s}
+.ycard:hover .ygo{gap:16px}.ycard:hover .ygo i{transform:translateX(4px)}
+
+/* phones and narrow screens: stack the years vertically */
+@media(max-width:760px){
+  .ypager{display:none}
+  .yrstage{flex-direction:column;height:auto;overflow:visible;scroll-snap-type:none;padding-bottom:12px}
+  .ycard{flex:none;width:100%;min-height:min(70vh,520px)}
+  .ynum{font-size:clamp(5.5rem,30vw,9rem)}
+  .ycount{max-width:52%}
+  .yfaces{bottom:88px}
+  .yfaces img{width:78px;margin-left:-26px}
+}

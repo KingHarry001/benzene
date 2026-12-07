@@ -1,0 +1,46 @@
+/* ---- mobile menu: a full-screen panel that opens out of the burger ---- */
+.mmenu{display:none}
+@media(max-width:1000px){
+  .bar nav{display:none!important}
+  .bar .burger{transition:background-color .3s,border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+  .bar .burger[aria-expanded=true]{background:var(--accent);border-color:var(--accent);transform:rotate(90deg)}
+  .bar .burger[aria-expanded=true] i{background:var(--on-accent,#06222b)}
+  .mmenu{display:block;position:fixed;inset:0;z-index:25;visibility:hidden;transition:visibility 0s .6s}
+  .mmenu.open{visibility:visible;transition-delay:0s}
+  .mm-panel{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;isolation:isolate;color:#fff;
+    padding:calc(86px + env(safe-area-inset-top)) var(--gut) calc(26px + env(safe-area-inset-bottom));
+    background:repeating-linear-gradient(115deg,transparent 0 22px,rgb(255 255 255 / .04) 22px 23px),
+      radial-gradient(90% 50% at 100% 0%,color-mix(in srgb,var(--accent) 40%,transparent),transparent 62%),
+      radial-gradient(80% 45% at 0% 100%,color-mix(in srgb,var(--accent-l) 26%,transparent),transparent 65%),
+      linear-gradient(170deg,var(--navy2),var(--navy));
+    clip-path:circle(0 at calc(100% - 38px) 34px);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+  .mmenu.open .mm-panel{clip-path:circle(160vmax at calc(100% - 38px) 34px)}
+  .mm-panel::after{content:"";position:absolute;z-index:-1;right:-32%;bottom:-14%;width:min(110vw,520px);aspect-ratio:1;pointer-events:none;
+    background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='white' stroke-opacity='.14' stroke-width='1.1' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M60 16 98.11 38v44L60 104 21.89 82V38z'/%3E%3Cpath d='M62.48 26.67 87.63 41.19M87.63 78.81 62.48 93.33M29.89 74.52V45.48'/%3E%3C/svg%3E");animation:spin 70s linear infinite}
+  .mm-k{margin:0 0 12px;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent-l)}
+  .mm-list{list-style:none;margin:0;padding:0}
+  .mm-list li{border-top:1px solid #ffffff1f}
+  .mm-list li:last-child{border-bottom:1px solid #ffffff1f}
+  .mm-list a{display:grid;grid-template-columns:minmax(4.4rem,5.2rem) 1fr auto;align-items:center;gap:12px;padding:clamp(10px,2vh,16px) 8px;border-radius:14px;transition:background-color .2s,padding .25s}
+  .mm-list a:active,.mm-list a.active{background:#ffffff14}
+  .mm-list b{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,9vw,2.6rem);line-height:1;color:transparent;-webkit-text-stroke:1.2px #ffffffcc;transition:color .3s,-webkit-text-stroke-color .3s}
+  .mm-list a.active b{color:var(--accent-l);-webkit-text-stroke-color:transparent}
+  .mm-list span{display:grid;font-weight:600;font-size:1.05rem;line-height:1.25}
+  .mm-list small{font-weight:400;font-size:.82rem;color:#ffffffa8}
+  .mm-list i,.mm-year i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffffff1a;font-style:normal;transition:background-color .25s,transform .25s}
+  .mm-list a.active i,.mm-list a:active i{background:var(--accent);color:var(--on-accent,#06222b);transform:translateX(3px)}
+  .mm-foot{display:grid;gap:12px;margin-top:24px}
+  .mm-year{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px;border:1px solid #ffffff40;border-radius:999px;font-weight:600}
+  .mm-year:active{background:#ffffff14}
+  .mm-cta{display:block;padding:17px 20px;border-radius:999px;background:var(--accent);color:var(--on-accent,#06222b);font-size:1.05rem;font-weight:700;text-align:center;box-shadow:0 14px 30px -14px var(--accent)}
+  /* staggered entrance */
+  .mm-k,.mm-list li,.mm-foot{opacity:0;transform:translateY(24px)}
+  .mmenu.open .mm-k,.mmenu.open .mm-list li,.mmenu.open .mm-foot{animation:mm-in .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.22s + var(--i,0) * .06s)}
+}
+@keyframes mm-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .mm-panel{clip-path:none!important;opacity:0;transition:opacity .2s}
+  .mmenu.open .mm-panel{opacity:1}
+  .mmenu.open .mm-k,.mmenu.open .mm-list li,.mmenu.open .mm-foot{animation:none;opacity:1;transform:none}
+  .mm-panel::after{animation:none}
+}

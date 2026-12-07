@@ -1,0 +1,22 @@
+{
+  "name": "Benzene Tutorials",
+  "tagline": "Where scholars are made.",
+  "slogan": "Diligence · Hard work · Follow-up · Integrity",
+  "siteUrl": "",
+  "logoUrl": "https://benzenetutorials.org/storage/app/public/images/BT%20LOGO-02-1%201.png",
+  "indexEntryPages": true,
+  "colors": {
+    "primary": "#21196b",
+    "accent": "#e5262d"
+  },
+  "contact": {
+    "website": "https://benzenetutorials.org",
+    "enrol": "https://benzenetutorials.org/service",
+    "address": "15, 16, 25 Unilag Road, Abule Oja bus stop, Akoka, Yaba, Lagos, Nigeria",
+    "phone": "09117000024",
+    "whatsapp": "https://wa.me/2348034864199",
+    "instagram": "https://www.instagram.com/benzenetutorials/",
+    "tiktok": "https://www.tiktok.com/@benzenetutorials",
+    "twitter": "https://twitter.com/BenzeneTutors"
+  }
+}
