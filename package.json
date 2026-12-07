@@ -11,6 +11,8 @@
     "start": "node scripts/dev.mjs"
   },
   "dependencies": {
+    "@cloudinary/react": "^1.14.4",
+    "@cloudinary/url-gen": "^1.22.1",
     "@supabase/supabase-js": "^2.45.0",
     "browser-image-compression": "^2.0.2",
     "react": "^18.3.1",
