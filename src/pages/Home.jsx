@@ -26,7 +26,8 @@ export default function Home() {
   const [counts, setCounts] = useState({})
   const [ready, setReady] = useState(false)
   const [hls, setHls] = useState([])
-  useEffect(() => { fetchAllHighlights().then((a) => setHls([...a].sort(() => Math.random() - 0.5).slice(0, 14))) }, [])
+  const [hlAll, setHlAll] = useState([])
+  useEffect(() => { fetchAllHighlights().then((a) => { setHlAll(a); setHls([...a].sort(() => Math.random() - 0.5).slice(0, 14)) }) }, [])
   const site = useContext(SiteCtx)
   const go = useNavigate()
   useTitle()
@@ -78,11 +79,18 @@ export default function Home() {
         {CATEGORIES.map((c) => (
           <section key={c.slug} id={`rec-${c.slug}`} data-sec className="shelf">
             <div className="ysec-h"><h2>{c.title}</h2><Link to={`/c/${c.slug}`}>See all</Link></div>
+            {ready && !(rows[c.slug] || []).length && hlAll.some((h) => h.cat === c.slug) && <p className="shelf-note">Names are being added. Highlights for now.</p>}
             <div className="rail">
               {(rows[c.slug] || []).map((e, i) => (
                 <EntryCard key={e.id} e={e} isScore rank={c.optionalScore || c.fixedScore ? 0 : i + 1} record={i === 0 && !c.optionalScore && !c.fixedScore} onClick={() => go(`/e/${encodeURIComponent(e.id)}`)} />
               ))}
-              {ready && !(rows[c.slug] || []).length && (
+              {ready && !(rows[c.slug] || []).length && hlAll.some((h) => h.cat === c.slug) && (
+                <>
+                  {hlAll.filter((h) => h.cat === c.slug).slice(0, 10).map((h) => <Link key={h.id} className="hl-chip" to={`/c/${c.slug}`}><img src={h.thumb_url} alt="" loading="lazy" /></Link>)}
+                  <Link className="hl-more" to={`/c/${c.slug}`}>All highlights →</Link>
+                </>
+              )}
+              {ready && !(rows[c.slug] || []).length && !hlAll.some((h) => h.cat === c.slug) && (
                 <div className="rail-empty">
                   <strong>This record is waiting for its first name.</strong>
                   <span>{c.blurb}</span>

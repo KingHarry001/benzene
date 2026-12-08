@@ -63,6 +63,8 @@ function Category({ slug, initialYear }) {
 
   // sidebar sections: score lists are cut into runs of 30 (loaded on demand), photo lists by year, then Highlights
   const count = !q && !year && !school && total != null ? total : rows.length
+  // a record with no names yet (SAT, 1st Class...) leads with its highlights instead of an empty list
+  const noNames = total === 0 || (!loading && rows.length === 0 && !q && !year && !school)
   const secItems = isScore
     ? Array.from({ length: Math.ceil(count / CHUNK) }, (_, k) => ({
         id: `b${k + 1}`, label: `${k * CHUNK + 1} – ${Math.min((k + 1) * CHUNK, count)}`, always: true,
@@ -85,6 +87,8 @@ function Category({ slug, initialYear }) {
       <div className="after-hero">
         <SectionNav items={secItems} footer={site.contact?.enrol && <a className="sn-cta" href={site.contact.enrol} target="_blank" rel="noopener">Join {site.name}</a>} />
         <div className="after-main pad">
+      {noNames && <p className="empty soon">Names are being added to this record. Here are its highlights in the meantime.</p>}
+      {!noNames && (
       <div className="zone">
 
       <div className="filters">
@@ -124,6 +128,7 @@ function Category({ slug, initialYear }) {
       {more && <button className="btn" disabled={loading} onClick={() => load(rows.length)}>{loading ? 'Loading…' : 'Show more'}</button>}
       {open != null && <Lightbox items={rows} index={open} onClose={() => setOpen(null)} onNav={nav} />}
       </div>
+      )}
       <Highlights slug={slug} title={cat.title} />
         </div>
       </div>

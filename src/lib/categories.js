@@ -14,7 +14,7 @@ export const CATEGORIES = [
     blurb: 'Scholars who finished their first year at university with a perfect 5.0 CGPA.' },
   { slug: 'first-class', title: '1st Class Scholar', nav: '1st Class', kind: 'score', fixedType: 'cgpa', optionalScore: true, unit: 'First-class scholars',
     blurb: 'Benzene scholars who graduated with a first-class degree.' },
-  { slug: 'awards', title: 'Students Entrepreneurship & Social Award Winnings', nav: 'Awards', kind: 'score', isAward: true, optionalScore: true, fixedScore: true, unit: 'Award winners',
+  { slug: 'awards', title: 'Highlights', nav: 'Awards', kind: 'score', isAward: true, optionalScore: true, fixedScore: true, unit: 'Award winners',
     blurb: 'Benzene students who turned excellence into enterprise and service: business pitches, social awards and more.' },
 ]
 export const SCORE_TYPES = [

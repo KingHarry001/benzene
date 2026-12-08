@@ -115,3 +115,15 @@
 /* ---- no visible scrollbars anywhere (scrolling itself still works) ---- */
 html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important}
 *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+/* ---- sidebar lines up with the page gutter and the first heading; highlights-first shelves ---- */
+@media(min-width:900px){
+  .after-hero>.secnav{margin-left:var(--gut);margin-top:clamp(28px,5vw,48px)}
+  .cat-page .after-hero>.secnav{margin-top:clamp(20px,3vw,32px)}
+}
+.shelf-note,.empty.soon{margin:0 0 14px;color:var(--ink2)}
+.hl-chip{flex:0 0 auto}
+.hl-chip img{display:block;height:clamp(170px,22vw,230px);width:auto;border-radius:14px;box-shadow:0 10px 24px -14px rgb(0 0 0 / .6);transition:transform .3s}
+.hl-chip:hover img{transform:translateY(-4px)}
+.hl-more{flex:0 0 auto;align-self:center;padding:14px 24px;border-radius:999px;background:var(--accent);color:var(--on-accent,#06222b);font-weight:600;white-space:nowrap}
+.cat-page .zone+.hl,.cat-page .empty.soon+.hl{margin-top:8px}
