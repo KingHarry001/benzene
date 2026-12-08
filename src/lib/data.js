@@ -11,6 +11,9 @@ async function staticAll() {
   return cache
 }
 
+// photos named Jupeb_Scholar_N: the batch whose names aren't known yet. They lead the JUPEB record, named holders follow.
+export const isUnnamed = (e) => /^jupeb scholars? \d+$/i.test((e?.name || '').trim())
+const unnamedFirst = (a, b) => isUnnamed(b) - isUnnamed(a)
 const byScore = (a, b) => (b.score ?? -1) - (a.score ?? -1)
 const byYear = (a, b) => (b.year ?? 0) - (a.year ?? 0)
 
@@ -22,6 +25,7 @@ export async function fetchEntries({ category, kind, year, school, type, q, from
     if (type) rows = rows.filter((e) => e.score_type === type)
     if (q) rows = rows.filter((e) => (e.name || '').toLowerCase().includes(q.toLowerCase()))
     rows = [...rows].sort(kind === 'score' ? byScore : byYear)
+    if (category === 'jupeb') rows = rows.sort((a, b) => unnamedFirst(a, b) || ((parseInt((a.name || '').replace(/\D+/g, '')) || 0) - (parseInt((b.name || '').replace(/\D+/g, '')) || 0)) * (isUnnamed(a) && isUnnamed(b) ? 1 : 0))
     return rows.slice(from, from + limit)
   }
   let query = supabase.from('entries').select('*').eq('category', category)

@@ -1,6 +1,6 @@
 import { Fragment, useContext, useEffect, useRef, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
-import { fetchEntries, fetchFacets, fetchCounts } from '../lib/data.js'
+import { fetchEntries, fetchFacets, fetchCounts, isUnnamed } from '../lib/data.js'
 import { getCategory } from '../lib/categories.js'
 import Lightbox from '../components/Lightbox.jsx'
 import EntryCard from '../components/EntryCard.jsx'
@@ -10,6 +10,7 @@ import '../polish.css'
 import { SiteCtx, useTitle } from '../lib/site.js'
 
 const PAGE = 60
+const PAGE_JUPEB = 150   // JUPEB loads in one go so the named holders sit right under the scholars
 const CHUNK = 30   // the sidebar jumps through the list 30 holders at a time
 
 export default function CategoryPage() {
@@ -40,12 +41,12 @@ function Category({ slug, initialYear }) {
 
   useEffect(() => { fetchFacets(slug).then(setFacets); fetchCounts().then((c) => setTotal(c[slug] || 0)) }, [slug])
 
-  async function load(from, limit = PAGE) {
+  async function load(from, limit = slug === 'jupeb' ? PAGE_JUPEB : PAGE) {
     const id = ++req.current
     setLoading(true)
     const data = await fetchEntries({ category: slug, kind: cat.kind, year, school, type, q, from, limit })
     if (id !== req.current) return          // a newer request replaced this one
-    setRows((r) => (from === 0 ? data : [...r, ...data]))
+    setRows((r) => { const all = from === 0 ? data : [...r, ...data]; return slug === 'jupeb' ? [...all.filter(isUnnamed), ...all.filter((e) => !isUnnamed(e))] : all })
     setMore(data.length === limit)
     setLoading(false)
   }
@@ -65,7 +66,12 @@ function Category({ slug, initialYear }) {
   const count = !q && !year && !school && total != null ? total : rows.length
   // a record with no names yet (SAT, 1st Class...) leads with its highlights instead of an empty list
   const noNames = total === 0 || (!loading && rows.length === 0 && !q && !year && !school)
-  const secItems = isScore
+  // JUPEB: the unnamed 'JUPEB Scholars' batch gets its own section, then the named record holders
+  const special = slug === 'jupeb' && !q && rows.some(isUnnamed)
+  const nScholars = rows.filter(isUnnamed).length
+  const secItems = special
+    ? [{ id: 'scholars', label: 'JUPEB Scholars', always: true }, ...(rows.length > nScholars || more ? [{ id: 'named', label: 'Named holders', always: true }] : [])]
+    : isScore
     ? Array.from({ length: Math.ceil(count / CHUNK) }, (_, k) => ({
         id: `b${k + 1}`, label: `${k * CHUNK + 1} – ${Math.min((k + 1) * CHUNK, count)}`, always: true,
         ensure: async () => { const need = (k + 1) * CHUNK, have = rowsLen.current; if (have < need) await loadRef.current(have, need - have) },
@@ -117,7 +123,9 @@ function Category({ slug, initialYear }) {
           const r = showRank ? rankOf(e) : 0
           return (
             <Fragment key={e.id}>
-              {isScore && i % CHUNK === 0 && <h3 id={`b${i / CHUNK + 1}`} data-sec className="bucket">{i + 1} – {Math.min(i + CHUNK, count)}</h3>}
+              {special && i === 0 && <h3 id="scholars" data-sec className="bucket bucket-sp">JUPEB Scholars<small>{nScholars} · class of 2025</small></h3>}
+              {special && !isUnnamed(e) && isUnnamed(rows[i - 1]) && <h3 id="named" data-sec className="bucket bucket-sp">Named record holders</h3>}
+              {isScore && !special && i % CHUNK === 0 && <h3 id={`b${i / CHUNK + 1}`} data-sec className="bucket">{i + 1} – {Math.min(i + CHUNK, count)}</h3>}
               {!isScore && e.year !== rows[i - 1]?.year && <h2 className="yr" id={`y${e.year || 'u'}`} data-sec>{e.year || 'Undated'}</h2>}
               <EntryCard e={e} isScore={isScore} rank={r} record={r === 1 && !year && !school} onClick={() => setOpen(i)} />
             </Fragment>

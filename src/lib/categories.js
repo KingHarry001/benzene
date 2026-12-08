@@ -4,10 +4,10 @@
 //   fixedType  the kind of score the folder holds
 //   unit       short label under the record number
 export const CATEGORIES = [
-  { slug: 'jupeb', title: 'JUPEB Record (16 Points)', nav: 'JUPEB 16 pts', kind: 'score', fixedType: 'jupeb', fixedScore: true, unit: 'JUPEB points',
-    blurb: 'The perfect 16 points: scholars who took JUPEB’s top grade straight into 200 level.' },
   { slug: 'sat', title: 'SAT Record', nav: 'SAT Record', kind: 'score', fixedType: 'sat', unit: 'Highest SAT score',
     blurb: 'Our highest SAT scores, ranked, from scholars heading to universities abroad.' },
+  { slug: 'jupeb', title: 'JUPEB Record (16 Points)', nav: 'JUPEB 16 pts', kind: 'score', fixedType: 'jupeb', fixedScore: true, unit: 'JUPEB points',
+    blurb: 'The perfect 16 points: scholars who took JUPEB’s top grade straight into 200 level.' },
   { slug: 'utme-300', title: 'UTME Records (300+ Scholar)', nav: 'UTME 300+', kind: 'score', fixedType: 'utme', unit: 'Highest UTME score',
     blurb: 'Every Benzene student who crossed 300 in JAMB UTME.' },
   { slug: 'cgpa-5', title: '100 Level 5.0 CGPA', nav: '100L 5.0 CGPA', kind: 'score', fixedType: 'cgpa', fixedScore: true, unit: 'CGPA in 100 level',

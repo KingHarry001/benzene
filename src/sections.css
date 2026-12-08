@@ -127,3 +127,8 @@ html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important}
 .hl-chip:hover img{transform:translateY(-4px)}
 .hl-more{flex:0 0 auto;align-self:center;padding:14px 24px;border-radius:999px;background:var(--accent);color:var(--on-accent,#06222b);font-weight:600;white-space:nowrap}
 .cat-page .zone+.hl,.cat-page .empty.soon+.hl{margin-top:8px}
+
+/* JUPEB: special section headings */
+.bucket-sp{font-family:var(--serif);font-weight:400;font-size:1.5rem;letter-spacing:0;text-transform:none;color:var(--navy);margin-top:6px}
+.bucket-sp small{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-left:12px}
+.bucket-sp:not(:first-child){margin-top:28px}
